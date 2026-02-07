@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Special For You 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff4458 0%, #ff6b7a 50%, #ff85a1 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-box {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #ff1744, #ff5983);
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset -5px -5px 15px rgba(0, 0, 0, 0.2);
+            animation: bounce 2s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .ribbon {
+            position: absolute;
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 100%;
+            z-index: 2;
+            box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+        }
+
+        .ribbon-h {
+            position: absolute;
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 40px;
+            z-index: 1;
+            box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+        }
+
+        .bow {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 60px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .bow-part {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background: #ffd700;
+            border-radius: 50% 50% 50% 0;
+            box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .bow-left {
+            left: 0;
+            transform: rotate(-45deg);
+        }
+
+        .bow-right {
+            right: 0;
+            transform: rotate(45deg);
+        }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 4;
+            font-size: 4em;
+            animation: pulse 1.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.5s both;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .text h2 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .text p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-out;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @keyframes fadeOverlay {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            max-width: 500px;
+            width: 90%;
+            z-index: 100;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: auto;
+        }
+
+        .popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .popup h1 {
+            color: #ff1744;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .popup p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin: 15px 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff1744;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: transform 0.3s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 1.5em;
+            opacity: 0.3;
+            animation: float-around 15s infinite linear;
+        }
+
+        @keyframes float-around {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        <div class="gift-box" onclick="openGift()">
+            <div class="ribbon"></div>
+            <div class="ribbon-h"></div>
+            <div class="bow">
+                <div class="bow-part bow-left"></div>
+                <div class="bow-part bow-right"></div>
+            </div>
+            <div class="center">🎁</div>
+            <div class="text">
+                <h2>Untuk Sayangku ❤️</h2>
+                <p>Klik untuk membuka surprise!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="overlay" onclick="closePopup()"></div>
+    
+    <div class="popup" id="popup">
+        <button class="close-btn" onclick="closePopup()">×</button>
+        <h1>Happy Valentine's Day! 💕</h1>
+        <p style="font-size: 1.5em; margin: 20px 0;">💖 💗 💓</p>
+        <p>Kamu adalah hadiah terbesar dalam hidupku.</p>
+        <p>Setiap detik bersama kamu adalah momen yang berharga.</p>
+        <p>Terima kasih telah menjadi bagian dari kisah cintaku.</p>
+        <p style="margin-top: 30px; font-size: 1.3em; color: #ff1744;">Aku mencintaimu adekk ❤️</p>
+    </div>
+
+    <script>
+        function openGift() {
+            document.getElementById('popup').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+            createConfetti();
+            createFloatingHearts();
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        function createConfetti() {
+            const colors = ['#ff1744', '#ff5983', '#ffd700', '#ff85a1', '#ff6b7a'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.innerHTML = ['🎉', '💕', '✨', '💗', '🎊'][Math.floor(Math.random() * 5)];
+                    confetti.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    confetti.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        function createFloatingHearts() {
+            const heartsBg = document.getElementById('heartsBg');
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.innerHTML = ['💕', '💗', '💓', '❤️', '💖'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.bottom = '-50px';
+                heart.style.animationDuration = Math.random() * 10 + 10 + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsBg.appendChild(heart);
+            }
+        }
+
+        // Create initial floating hearts
+        window.addEventListener('load', createFloatingHearts);
+    </script>
+</body>
+</html>
